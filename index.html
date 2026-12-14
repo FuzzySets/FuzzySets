@@ -31,55 +31,37 @@
     </section>
 
     <div id="contents">
+      <div id="next-drama-news-row">
+        <section id="next-drama-summary">
+          <h2>次回公演<span>Next</span></h2>
+          <div id="next-drama-body"></div>
+        </section>
+
+        <section id="news">
+          <h2>お知らせ<span>News</span></h2>
+          <div id="new">
+            <dl id="news-list"></dl>
+          </div>
+        </section>
+      </div>
+
       <section id="about-us">
         <h2>後手必殺ファジイ集合とは？<span>About us</span></h2>
 
-        <h3>演劇をメインコンテンツに、さまざまなコンテンツを作っています。</h3>
+        <h3>演劇をメインに、さまざまなコンテンツを作っています。</h3>
         <p>
           2020年頃、自粛生活の悲しみから、代表による選り好みのメンバーによって結成された《表現企画》。<br />
           凝り固まった手段に囚われずにあらゆる表現方法を模索しようとする《ファジィ的創作》をモットーとしている。
         </p>
-      </section>
-
-      <section id="about-us-history">
-        <h2>過去公演</h2>
-        <h3>『ieniwa()』</h3>
-        <p>
-          2024年3月22日（金）〜3月24日（日） @vogue gallery<br />
-          【脚本演出】林蒼真
-          【出演】白石光・長谷川健太・金澤龍汰郎・髙田まどか（EGG）
-        </p>
-
-        <h3>『長谷川健太殺人事件 ~It's a Miniature Garden's God~』</h3>
-        <p>
-          2023年3月24日（金）〜3月26日（日） @レッドベリースタジオ<br />
-          【脚本演出】林蒼真
-          【出演】星加悠介・梁知生・金澤龍汰郎・白石光・鈴木優子・長谷川健太
-        </p>
-      </section>
-
-      <section id="next-drama-summary">
-        <h2>次回公演<span>Next</span></h2>
-        <div id="next-drama-body"></div>
-      </section>
-
-      <section id="news">
-        <h2>お知らせ<span>News</span></h2>
-        <div id="new">
-          <dl id="news-list"></dl>
-        </div>
       </section>
     </div>
     <!--/#contents-->
 
     <nav id="mainimg">
       <ul>
-        <li id="img1">
-          <a href="./about-us.html"><span>About us</span></a>
-        </li>
-        <!-- <li id="img_next">
+        <li id="img_next">
           <a href="./nextDrama.html"><span>Next</span></a>
-        </li> -->
+        </li>
 
         <li id="img2">
           <a href="./works.html"><span>Works</span></a>
@@ -150,7 +132,8 @@
 
         paths.forEach(function (src, index) {
           const img = document.createElement("img");
-          img.className = "hero-intro-slide" + (index === 0 ? " is-active" : "");
+          img.className =
+            "hero-intro-slide" + (index === 0 ? " is-active" : "");
           img.src = src;
           img.alt = index === 0 ? "後手必殺ファジィ集合" : "";
           figure.appendChild(img);
