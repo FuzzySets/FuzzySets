@@ -103,7 +103,7 @@ header {
 header #logo {
   width: 200px; /*幅*/
   float: left; /*左に回り込み*/
-  margin-left: 10px; /*左側に空けるスペース*/
+  margin-left: 30px; /*左側に空けるスペース*/
   margin-right: 50px; /*右側に空けるスペース*/
 }
 /*トップページで表示させている「お知らせ」の１行。*/
@@ -120,7 +120,7 @@ header #news .newicon {
 /*バナー全体。画面幅に対して少し余白をとって写真を表示。*/
 #hero-intro {
   position: relative;
-  margin: 70px auto 0;
+  margin: 52px auto 0;
   padding: 0 3%;
   max-width: 1600px;
 }
@@ -129,7 +129,7 @@ header #news .newicon {
   position: relative;
   margin: 0;
   overflow: hidden;
-  height: 66vh; /*バナーの高さ。PCでは画面の約2/3を占める。*/
+  height: 80vh; /*バナーの高さ。PCでは画面の約2/3を占める。*/
   min-height: 400px;
 }
 #hero-intro figure img {
@@ -256,7 +256,7 @@ header .icon a:hover {
 #contents h3 {
   margin-bottom: 20px;
   font-size: 20px; /*文字サイズ*/
-  background: url(../images/arrow1.png) no-repeat left center / 18px; /*背景画像の読み込み。18pxは画像の幅。*/
+  background: url(../images/sample/arrow1.png) no-repeat left center / 18px; /*背景画像の読み込み。18pxは画像の幅。*/
   padding: 0 30px; /*上下、左右への余白*/
 }
 /*段落(p)タグ*/
@@ -274,6 +274,21 @@ header .icon a:hover {
 #contents section + section {
   clear: both;
   padding-top: 40px;
+}
+
+/*トップページ：次回公演とお知らせを横並びにするブロック*/
+#next-drama-news-row {
+  display: flex;
+  gap: 40px;
+  clear: both;
+  margin-bottom: 40px;
+}
+#next-drama-news-row section {
+  flex: 1 1 0%;
+}
+#next-drama-news-row section + section {
+  clear: none;
+  padding-top: 0;
 }
 
 /*listブロック（works.htmlで使用）
@@ -750,6 +765,10 @@ ol {
   #contents {
     padding: 100px 3% 50px; /*上下、左右へのブロック内の余白*/
   }
+  /*トップページ：次回公演とお知らせは縦積みに戻す*/
+  #next-drama-news-row {
+    flex-direction: column;
+  }
 
   /*memberブロック（member.htmlで使用）
 ---------------------------------------------------------------------------*/
@@ -829,7 +848,7 @@ ol {
   /*見出し(h3)タグ*/
   #contents h3 {
     font-size: 18px; /*文字サイズ*/
-    background: url(../images/arrow1.png) no-repeat 8px center / 14px;
+    background: url(../images/sample/arrow1.png) no-repeat 8px center / 14px;
     padding: 0 10px 0 25px; /*上、右、下、左への余白*/
   }
   /*段落(p)タグ*/
@@ -898,4 +917,94 @@ ol {
   .big1 {
     font-size: 20px;
   }
+}
+
+/*公演（works/past-drama.html・works/vol*.html）
+---------------------------------------------------------------------------*/
+.performance {
+  padding-bottom: 20px;
+  border-bottom: 1px solid #ccc;
+}
+.performance-inner {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.performance-images {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+.performance-img {
+  width: 200px;
+  height: auto;
+  border-radius: 4px;
+}
+/* 拡大表示（#image-modal）があるページだけ、クリックできることを示す */
+body:has(#image-modal) .performance-img {
+  cursor: pointer;
+}
+.performance-text {
+  flex: 1 1 0%;
+  min-width: 200px;
+}
+.performance-text h3 {
+  margin-top: 0;
+}
+.performance-summary {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.performance-overview {
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: #ccc;
+}
+.performance-detail-link a {
+  font-size: 0.9rem;
+}
+@media (max-width: 600px) {
+  .performance-inner {
+    flex-direction: column;
+  }
+  .performance-images {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .performance-img {
+    width: 45%;
+  }
+}
+
+/*画像の拡大表示（モーダル）
+---------------------------------------------------------------------------*/
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  padding-top: 60px;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.8);
+}
+.modal-content {
+  margin: auto;
+  display: block;
+  max-width: 90%;
+  max-height: 80vh;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 35px;
+  color: #fff;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
 }
