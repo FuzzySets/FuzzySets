@@ -22,6 +22,7 @@
 
     <div id="contents">
       <article>
+        <p><a href="past-drama.html">&lt;&lt; 過去公演一覧に戻る</a></p>
         <h2>vol.4 『ただただなる人々』</h2>
 
         <section class="performance">
@@ -60,7 +61,6 @@
                 2026年3月7日（土）～8日（日）<br />
                 7日（土）19:00~<br />
                 8日（日）12:00~ / 16:00~<br />
-                開場は開演の30分前です。
               </p>
               <h4>◽場所</h4>
               <p>
@@ -96,19 +96,9 @@
                 広報 / 鈴木優<br />
                 宣伝美術 / 林蒼真
               </p>
-
-              <h4>公式SNS（X）</h4>
-              <p>
-                <a href="https://x.com/gotehissatsu" target="_blank"
-                  >https://x.com/gotehissatsu</a
-                >
-              </p>
             </div>
           </div>
         </section>
-      </article>
-      <article>
-        <p><a href="past-drama.html">&lt;&lt; 過去公演一覧に戻る</a></p>
       </article>
     </div>
     <!--/#contents-->
@@ -122,97 +112,6 @@
     <!-- Footer include -->
     <div id="footer-container"></div>
 
-    <script>
-      // モーダル関連の変数
-      const modal = document.getElementById("image-modal");
-      const modalImg = document.getElementById("modal-img");
-      const closeBtn = document.querySelector(".modal-close");
-
-      document.querySelectorAll(".performance-img").forEach((img) => {
-        img.addEventListener("click", () => {
-          modal.style.display = "block";
-          modalImg.src = img.src;
-        });
-      });
-
-      closeBtn.onclick = () => (modal.style.display = "none");
-
-      modal.onclick = (e) => {
-        if (e.target === modal) modal.style.display = "none";
-      };
-    </script>
-
-    <style>
-      .performance {
-        padding-bottom: 20px;
-        border-bottom: 1px solid #ccc;
-      }
-      .performance-inner {
-        display: flex;
-        gap: 20px;
-        flex-wrap: wrap;
-        align-items: flex-start;
-      }
-      .performance-images {
-        display: flex;
-        flex-direction: row;
-        gap: 10px;
-        flex: 0 0 auto;
-      }
-      .performance-img {
-        width: 200px;
-        height: auto;
-        border-radius: 4px;
-        cursor: pointer;
-      }
-      .performance-text {
-        flex: 1 1 0%;
-        min-width: 200px;
-      }
-      .performance-summary {
-        font-size: 1rem;
-        line-height: 1.6;
-      }
-      @media (max-width: 600px) {
-        .performance-inner {
-          flex-direction: column;
-        }
-        .performance-images {
-          justify-content: center;
-          flex-wrap: wrap;
-        }
-        .performance-img {
-          width: 45%;
-        }
-      }
-      .modal {
-        display: none;
-        position: fixed;
-        z-index: 1000;
-        padding-top: 60px;
-        left: 0;
-        top: 0;
-        width: 100%;
-        height: 100%;
-        overflow: auto;
-        background-color: rgba(0, 0, 0, 0.8);
-      }
-      .modal-content {
-        margin: auto;
-        display: block;
-        max-width: 90%;
-        max-height: 80vh;
-        box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
-      }
-      .modal-close {
-        position: absolute;
-        top: 20px;
-        right: 35px;
-        color: #fff;
-        font-size: 40px;
-        font-weight: bold;
-        cursor: pointer;
-      }
-    </style>
+    <script src="../js/modal.js"></script>
   </body>
 </html>
